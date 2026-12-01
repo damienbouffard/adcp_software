@@ -5,8 +5,7 @@
 ### Turbulence, echosounder, down-looking, plots
 - New `turbulence.py` (structure function method), tested on synthetic data (`tests/test_turbulence.py`).
 - New `echosounder.py` for Signature echo data; Signature burst data go through the main pipeline.
-- Down-looking Aquadopp: rows 2 and 3 of the beam matrix change sign (Nortek `Transform.m`). Not
-  validated against Nortek earth velocities.
+- Down-looking Aquadopp: rows 2 and 3 of the beam matrix change sign (Nortek `Transform.m`).
 - New `plots.py`.
 - DOLfYN: full read of a dual-profile Signature file with string records no longer fails.
 
@@ -48,8 +47,11 @@
   Test: `tests/test_aquadopp.py`.
 - The blanking distance is not in the binary file: taken from the `.hdr` export if present, else from two
   known settings, else estimated with a warning.
-- Limits: HR mode only (2 MHz tested). Rotation to earth coordinates is not validated against Nortek
-  (the exports are in beam coordinates), and down-looking instruments are not handled specifically.
+- Limits: HR mode only (2 MHz tested).
+- Earth coordinates agree with the formulas of Nortek's `Transform.m` applied to the text exports (about
+  1e-5 m/s), for up- and down-looking records. Not compared with an ENU export from Nortek software.
+- One orientation (up or down) is used per file: samples recorded before deployment in the other
+  position are rotated wrongly. `nens=(start, end)` ignores `start` for these classic Nortek files.
 
 ### DOLfYN: Nortek Signature reading (`src/dolfyn_1_3_0_modified/`)
 - Instruments without AHRS: orientation matrix computed from heading, pitch and roll (`io/nortek2.py`).
