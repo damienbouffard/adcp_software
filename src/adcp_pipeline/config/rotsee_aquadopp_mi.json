@@ -24,5 +24,6 @@
     "burst_period_s": 900,
     "min_samples": 256,
     "r_max_m": 0.5
-  }
+  },
+  "events": "../events/Rotsee_Aquadopp_MI.csv"
 }

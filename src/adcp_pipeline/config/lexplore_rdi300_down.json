@@ -33,5 +33,6 @@
     "comment": "LeXPLORE. Depths from the LeXPLORE parameters.json. Declination for Pully (WMM).",
     "references": "LéXPLORE commun instruments",
     "history": "Processed with adcp_pipeline"
-  }
+  },
+  "events": "../events/RDI300.csv"
 }

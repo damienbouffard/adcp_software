@@ -33,5 +33,6 @@
     "comment": "LeXPLORE. Transducer depth 87.8 m from the surface echo (parameters.json: 81 m, raw file: 92 m). Declination for Pully (WMM).",
     "references": "LéXPLORE commun instruments",
     "history": "Processed with adcp_pipeline"
-  }
+  },
+  "events": "../events/RDI300_UP.csv"
 }

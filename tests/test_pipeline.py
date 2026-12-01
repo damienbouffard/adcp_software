@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 
 from adcp_pipeline import quality
-from adcp_pipeline.backscatter import sv_mullison
+from adcp_pipeline.backscatter import absorption_fresh_water, sv_mullison
 from adcp_pipeline.level2 import moving_average, time_average
 from adcp_pipeline.read import deployment_slice
 
@@ -73,6 +73,13 @@ class IncompleteBurst(unittest.TestCase):
         out = time_average(data, 900, 0.5, samples_per_period=4)
         np.testing.assert_allclose(out["u"], [[1.0, np.nan]])
         np.testing.assert_allclose(out["time"], [1.5, 900])
+
+
+class Absorption(unittest.TestCase):
+    def test_close_to_mullison_river_values_at_15_degrees(self):
+        for frequency, table in [(150, 0.006), (300, 0.025), (600, 0.098), (1200, 0.392)]:
+            value = float(absorption_fresh_water(frequency, 15.0, 0.0))
+            self.assertAlmostEqual(value / table, 1.0, delta=0.08)
 
 
 if __name__ == "__main__":

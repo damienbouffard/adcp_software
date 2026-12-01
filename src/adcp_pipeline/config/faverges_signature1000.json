@@ -20,5 +20,6 @@
     "comment": "Faverges"
   },
   "profile_suffix": "_avg",
-  "frequency_khz": 1000
+  "frequency_khz": 1000,
+  "events": "../events/Faverges_Sig1000.csv"
 }

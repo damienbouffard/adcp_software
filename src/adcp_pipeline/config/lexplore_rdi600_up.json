@@ -34,5 +34,6 @@
     "references": "LéXPLORE commun instruments",
     "history": "Processed with adcp_pipeline"
   },
-  "start": "2026-07-20T00:00:00"
+  "start": "2026-07-20T00:00:00",
+  "events": "../events/RDI600.csv"
 }

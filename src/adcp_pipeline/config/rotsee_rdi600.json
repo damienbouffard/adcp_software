@@ -27,5 +27,6 @@
     "institution": "Eawag",
     "title": "ADCP velocities",
     "comment": "Rotsee"
-  }
+  },
+  "events": "../events/Rotsee_RDI600.csv"
 }

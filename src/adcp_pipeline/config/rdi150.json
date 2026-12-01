@@ -17,11 +17,7 @@
     "max_echo_step_counts": 30
   },
   "average_seconds": null,
-  "smoothing": {
-    "depth_bins": 3,
-    "time_steps": 7,
-    "min_valid": 3
-  },
+  "smoothing": null,
   "backscatter": {
     "power": "battery",
     "kc_db_per_count": 0.45,
@@ -31,5 +27,6 @@
     "institution": "Eawag",
     "title": "ADCP velocities",
     "comment": "Lake Zug"
-  }
+  },
+  "events": "../events/RDI150.csv"
 }

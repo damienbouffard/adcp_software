@@ -2,6 +2,15 @@
 
 ## 2026-12-01
 
+### Manual event flags
+- New `events.py` and one table per instrument in `src/adcp_pipeline/events/` (bit 512), same format
+  as LeXPLORE. The LeXPLORE tables for RDI300, RDI600 and RDI300_UP are copied in.
+
+### Absorption and smoothing
+- `Sv`: sound absorption from transducer temperature (Francois and Garrison, 1982, fresh water)
+  instead of the nominal river values of Mullison. Published LeXPLORE `Sv` used the nominal values.
+- Smoothing off for the Zug RDI150: only the LeXPLORE configurations smooth.
+
 ### Turbulence, echosounder, down-looking, plots
 - New `turbulence.py` (structure function method), tested on synthetic data (`tests/test_turbulence.py`).
 - New `echosounder.py` for Signature echo data; Signature burst data go through the main pipeline.
@@ -90,5 +99,4 @@ The pipeline follows its variable names, flag bits and thresholds, with these ch
 
 ### Not done yet
 - `Sv`: `kc`, noise floor, power supply type and absorption at lake temperature still to be confirmed.
-- Manual event flags (bit 512) are not implemented.
 - The Level 2 format has not been checked against Datalakes requirements.

@@ -27,5 +27,6 @@
     "institution": "Eawag",
     "title": "ADCP velocities",
     "comment": "Lake Zug"
-  }
+  },
+  "events": "../events/Zug_RDI300.csv"
 }

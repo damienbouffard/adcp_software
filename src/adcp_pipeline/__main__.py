@@ -7,6 +7,7 @@ import json
 import logging
 from pathlib import Path
 
+from .events import apply_events
 from .export import write_netcdf
 from .level2 import make_level2
 from .quality import quality_flags
@@ -16,6 +17,8 @@ from .read import read
 def process_file(path, config, data_dir, nens=None):
     data, meta = read(path, config, nens)
     data.update(quality_flags(data, meta, config))
+    if config.get("events"):
+        apply_events(data, config["events"])
     out1 = write_netcdf(data_dir / "Level1" / config["name"], "L1", data, meta, config)
     level2, noise = make_level2(data, meta, config)
     out2 = write_netcdf(data_dir / "Level2" / config["name"], "L2", level2, meta, config, noise)
@@ -34,6 +37,8 @@ def main(argv=None):
     failed = []
     for config_path in args.config:
         config = json.loads(config_path.read_text(encoding="utf-8"))
+        if config.get("events"):  # given relative to the configuration file
+            config["events"] = (config_path.parent / config["events"]).resolve()
         logging.info("=== %s", config["name"])
         folder = args.data / "Level0" / config["input"]
         files = sorted(folder.glob(config["file_pattern"]))

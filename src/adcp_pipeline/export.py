@@ -63,6 +63,10 @@ def write_netcdf(folder, level, data, meta, config, noise_floor=None):
     })
     if config.get("backscatter"):
         attributes["cabled"] = str(config["backscatter"]["power"] == "mains")
+    if config.get("backscatter") and meta["make"] == "TRDI" and level == "L2":
+        fixed = config["backscatter"].get("alpha_db_per_m")
+        attributes["sound_absorption"] = ("{} dB/m".format(fixed) if fixed is not None else
+                                          "Francois and Garrison (1982), fresh water, transducer temperature")
     if config.get("bottom_depth_m") is not None:
         attributes["bottom_depth"] = config["bottom_depth_m"]
     if config.get("magnetic_declination_deg") is not None:
