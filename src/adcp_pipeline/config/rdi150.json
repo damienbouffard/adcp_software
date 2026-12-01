@@ -1,0 +1,35 @@
+{
+  "name": "RDI150",
+  "input": "RDI150",
+  "file_pattern": "*.000",
+  "transducer_depth_m": null,
+  "bottom_depth_m": null,
+  "magnetic_declination_deg": 3.59,
+  "deployment_depth_tolerance_m": 2.0,
+  "quality": {
+    "max_speed_ms": 5.0,
+    "min_correlation": 0.2509,
+    "min_percent_good_1_4": 25,
+    "max_percent_good_3": 25,
+    "max_error_velocity_ms": 0.07,
+    "max_tilt_deg": 15,
+    "max_correlation_std": 0.02,
+    "max_echo_step_counts": 30
+  },
+  "average_seconds": null,
+  "smoothing": {
+    "depth_bins": 3,
+    "time_steps": 7,
+    "min_valid": 3
+  },
+  "backscatter": {
+    "power": "battery",
+    "kc_db_per_count": 0.45,
+    "noise_floor_counts": null
+  },
+  "attributes": {
+    "institution": "Eawag",
+    "title": "ADCP velocities",
+    "comment": "Lake Zug"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "LeXPLORE_Sig1000_echo",
+  "input": "datasets_Signature/Dataset1_Echosounder_LeXPLORE",
+  "file_pattern": "S101024A035_burst_avge.ad2cp",
+  "orientation": "down",
+  "transducer_depth_m": null,
+  "average_seconds": 60,
+  "attributes": {
+    "institution": "Eawag",
+    "title": "Echosounder intensity",
+    "comment": "LeXPLORE. Set transducer_depth_m."
+  }
+}

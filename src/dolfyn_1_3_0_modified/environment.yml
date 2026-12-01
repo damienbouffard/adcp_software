@@ -1,0 +1,9 @@
+name: dolfyn-dev
+channels:
+  - defaults
+dependencies:
+  - pip
+  - python < 3.12
+  - pytest
+  - pip:
+      - "-r requirements.txt"

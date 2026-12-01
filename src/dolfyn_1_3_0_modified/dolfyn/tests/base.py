@@ -1,0 +1,59 @@
+import dolfyn.io.api as io
+from dolfyn import time
+from xarray.testing import assert_allclose as _assert_allclose
+import numpy as np
+import pkg_resources
+import atexit
+
+
+atexit.register(pkg_resources.cleanup_resources)
+
+
+def assert_allclose(dat0, dat1, *args, **kwargs):
+    # For problematic time check
+    names = []
+    for v in dat0.variables:
+        if np.issubdtype(dat0[v].dtype, np.datetime64):
+            dat0[v] = time.dt642epoch(dat0[v])
+            dat1[v] = time.dt642epoch(dat1[v])
+            names.append(v)
+    # Check coords and data_vars
+    _assert_allclose(dat0, dat1, *args, **kwargs)
+    # Check attributes
+    for nm in dat0.attrs:
+        assert dat0.attrs[nm] == dat1.attrs[nm], "The " + \
+            nm + " attribute does not match."
+    # If test debugging
+    for v in names:
+        dat0[v] = time.epoch2dt64(dat0[v])
+        dat1[v] = time.epoch2dt64(dat1[v])
+
+
+class ResourceFilename(object):
+
+    def __init__(self, package_or_requirement, prefix=''):
+        self.pkg = package_or_requirement
+        self.prefix = prefix
+
+    def __call__(self, name):
+        return pkg_resources.resource_filename(self.pkg, self.prefix + name)
+
+
+rfnm = ResourceFilename('dolfyn.tests', prefix='data/')
+exdt = ResourceFilename('dolfyn', prefix='example_data/')
+
+
+def load_netcdf(name, *args, **kwargs):
+    return io.load(rfnm(name), *args, **kwargs)
+
+
+def save_netcdf(data, name, *args, **kwargs):
+    io.save(data, rfnm(name), *args, **kwargs)
+
+
+def load_matlab(name,  *args, **kwargs):
+    return io.load_mat(rfnm(name), *args, **kwargs)
+
+
+def save_matlab(data, name,  *args, **kwargs):
+    io.save_mat(data, rfnm(name), *args, **kwargs)

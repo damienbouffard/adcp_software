@@ -1,0 +1,37 @@
+{
+  "name": "RDI300",
+  "input": "datasets_RDI/Dataset1_RDI300_down",
+  "file_pattern": "*.LTA",
+  "transducer_depth_m": 27,
+  "bottom_depth_m": 100,
+  "magnetic_declination_deg": 3.15,
+  "deployment_depth_tolerance_m": 2.0,
+  "quality": {
+    "max_speed_ms": 5.0,
+    "min_correlation": 0.2509,
+    "min_percent_good_1_4": 25,
+    "max_percent_good_3": 25,
+    "max_error_velocity_ms": 0.07,
+    "max_tilt_deg": 15,
+    "max_correlation_std": 0.02,
+    "max_echo_step_counts": 30
+  },
+  "average_seconds": null,
+  "smoothing": {
+    "depth_bins": 3,
+    "time_steps": 7,
+    "min_valid": 3
+  },
+  "backscatter": {
+    "power": "mains",
+    "kc_db_per_count": 0.45,
+    "noise_floor_counts": null
+  },
+  "attributes": {
+    "institution": "EPFL",
+    "title": "LéXPLORE ADCP Velocities",
+    "comment": "LeXPLORE. Depths from the LeXPLORE parameters.json. Declination for Pully (WMM).",
+    "references": "LéXPLORE commun instruments",
+    "history": "Processed with adcp_pipeline"
+  }
+}

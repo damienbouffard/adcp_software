@@ -1,0 +1,30 @@
+{
+  "name": "Faverges_Sig1000_burst",
+  "input": "datasets_Signature/Dataset2_VelocityHR_Faverges",
+  "file_pattern": "S101024A044_PM_20260612.ad2cp",
+  "transducer_depth_m": null,
+  "bottom_depth_m": null,
+  "magnetic_declination_deg": null,
+  "deployment_depth_tolerance_m": 2.0,
+  "quality": {
+    "max_speed_ms": 5.0,
+    "min_correlation": 0.5,
+    "max_tilt_deg": 15
+  },
+  "average_seconds": 900,
+  "smoothing": null,
+  "backscatter": null,
+  "attributes": {
+    "institution": "Eawag",
+    "title": "ADCP velocities",
+    "comment": "Faverges"
+  },
+  "profile_suffix": "",
+  "frequency_khz": 1000,
+  "min_valid_fraction": 0.5,
+  "turbulence": {
+    "burst_period_s": 900,
+    "min_samples": 256,
+    "r_max_m": 0.5
+  }
+}

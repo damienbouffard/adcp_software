@@ -1,0 +1,28 @@
+{
+  "name": "Rotsee_Aquadopp_MT",
+  "input": "datasets_Aquadopp/Dataset1_MT_Rotsee",
+  "file_pattern": "*.PRF",
+  "transducer_depth_m": null,
+  "bottom_depth_m": null,
+  "magnetic_declination_deg": null,
+  "deployment_depth_tolerance_m": 0.3,
+  "quality": {
+    "max_speed_ms": 5.0,
+    "min_correlation": 0.3,
+    "max_tilt_deg": 15
+  },
+  "average_seconds": 900,
+  "smoothing": null,
+  "backscatter": null,
+  "attributes": {
+    "institution": "Eawag",
+    "title": "ADCP velocities",
+    "comment": "Rotsee MT"
+  },
+  "min_valid_fraction": 0.5,
+  "turbulence": {
+    "burst_period_s": 900,
+    "min_samples": 256,
+    "r_max_m": 0.5
+  }
+}

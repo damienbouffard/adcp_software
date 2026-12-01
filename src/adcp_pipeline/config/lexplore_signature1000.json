@@ -1,0 +1,24 @@
+{
+  "name": "LeXPLORE_Sig1000",
+  "input": "datasets_Signature/Dataset1_Echosounder_LeXPLORE",
+  "file_pattern": "*_avgd.ad2cp",
+  "transducer_depth_m": null,
+  "bottom_depth_m": null,
+  "magnetic_declination_deg": 3.01,
+  "deployment_depth_tolerance_m": 2.0,
+  "quality": {
+    "max_speed_ms": 5.0,
+    "min_correlation": 0.5,
+    "max_tilt_deg": 15
+  },
+  "average_seconds": null,
+  "smoothing": null,
+  "backscatter": null,
+  "attributes": {
+    "institution": "Eawag",
+    "title": "ADCP velocities",
+    "comment": "LeXPLORE. Set transducer_depth_m: the file has no usable pressure."
+  },
+  "profile_suffix": "_avg",
+  "frequency_khz": 1000
+}

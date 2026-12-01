@@ -1,0 +1,38 @@
+# Data are not versioned (too large; back up raw data separately)
+/data/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Claude Code (never pushed)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+LOG.md
+
+# OS
+.DS_Store
+
+# Old material
+obsolete/
+
+# Published papers and manuals (copyright)
+documents/*.pdf
+
+# DOLfYN test and example data: only Git LFS placeholders were downloaded
+src/dolfyn_1_3_0_modified/dolfyn/tests/data/*.nc
+src/dolfyn_1_3_0_modified/dolfyn/tests/data/*.mat
+src/dolfyn_1_3_0_modified/dolfyn/tests/data/*.ad2cp
+src/dolfyn_1_3_0_modified/dolfyn/example_data/*.[Vv][Ee][Cc]
+src/dolfyn_1_3_0_modified/dolfyn/example_data/*.wpr
+src/dolfyn_1_3_0_modified/dolfyn/example_data/*.PD0
+src/dolfyn_1_3_0_modified/dolfyn/example_data/*.ad2cp
+src/dolfyn_1_3_0_modified/dolfyn/example_data/*.000
+src/dolfyn_1_3_0_modified/dolfyn/example_data/*.ENX
+src/dolfyn_1_3_0_modified/dolfyn/example_data/*.ENR
+src/dolfyn_1_3_0_modified/dolfyn/example_data/*.vno
+
+# Generated figures
+figures/*.png
